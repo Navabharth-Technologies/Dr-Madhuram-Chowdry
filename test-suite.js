@@ -7,6 +7,7 @@ const pages = [
   'knee-replacement.html',
   'orthopedic-services.html',
   'testimonials.html',
+  'blog.html',
   'contact.html'
 ];
 
@@ -119,6 +120,11 @@ pages.forEach(page => {
   if (!content.includes('class="site-header"') || !content.includes('class="site-footer"')) {
     errors.push(page + ': missing consistent site-header or site-footer');
   }
+
+  // Check Blog Link in Header Navigation
+  if (!content.includes('href="blog.html"')) {
+    errors.push(page + ': missing blog.html link in navigation/page');
+  }
 });
 
 // 2. SITEMAP & ROBOTS CHECK
@@ -170,7 +176,7 @@ if (!fs.existsSync('premium.js')) {
 
 console.log('================ AUDIT SUMMARY ================');
 if (errors.length === 0) {
-  console.log(`STATUS: SUCCESS! ${passCount} checks passed across all 6 core pages, styles, scripts, assets, and SEO schemas with 0 errors.`);
+  console.log(`STATUS: SUCCESS! ${passCount} checks passed across all 7 core pages, styles, scripts, assets, and SEO schemas with 0 errors.`);
 } else {
   console.error(`STATUS: FAILED! Found ${errors.length} errors:`);
   errors.forEach(e => console.error('  - ' + e));
