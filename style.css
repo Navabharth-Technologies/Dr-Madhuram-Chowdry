@@ -6664,6 +6664,229 @@ select option {
   }
 }
 
+/* ==========================================================================
+   BLOG ARTICLE MOBILE READING ENHANCEMENT (Lean, Compact & Justified)
+   ========================================================================== */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html body .article-section {
+    padding: 14px 0 92px !important;
+  }
+
+  html body .article-section .breadcrumbs {
+    font-size: 0.72rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  html body .article-section .article-tag {
+    font-size: 0.68rem !important;
+    padding: 4px 10px !important;
+    margin-bottom: 8px !important;
+  }
+
+  html body .article-section .article-title {
+    font-size: 1.24rem !important;
+    line-height: 1.26 !important;
+    margin-bottom: 10px !important;
+  }
+
+  html body .article-section .article-meta {
+    font-size: 0.73rem !important;
+    gap: 6px 12px !important;
+    padding-bottom: 10px !important;
+  }
+
+  html body .article-section .article-cover-img {
+    border-radius: 12px !important;
+    margin-top: 12px !important;
+    margin-bottom: 16px !important;
+    max-height: 220px !important;
+  }
+
+  html body .article-section .toc-card {
+    padding: 13px 14px !important;
+    margin-bottom: 18px !important;
+    border-radius: 12px !important;
+  }
+
+  html body .article-section .toc-title {
+    font-size: 0.94rem !important;
+  }
+
+  html body .article-section .toc-card ul {
+    margin-top: 10px !important;
+    gap: 6px !important;
+    font-size: 0.80rem !important;
+  }
+
+  html body .article-section .article-body h2 {
+    font-size: 1.06rem !important;
+    line-height: 1.32 !important;
+    margin-top: 22px !important;
+    margin-bottom: 9px !important;
+  }
+
+  html body .article-section .article-body h3 {
+    font-size: 0.93rem !important;
+    line-height: 1.35 !important;
+    margin-top: 16px !important;
+    margin-bottom: 7px !important;
+  }
+
+  html body .article-section .article-body p {
+    font-size: 0.85rem !important;
+    line-height: 1.62 !important;
+    margin-bottom: 13px !important;
+    text-align: justify !important;
+    text-justify: inter-word !important;
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+  }
+
+  html body .article-section .article-body li {
+    font-size: 0.83rem !important;
+    line-height: 1.56 !important;
+    margin-bottom: 6px !important;
+    text-align: justify !important;
+    text-justify: inter-word !important;
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+  }
+
+  html body .article-section .article-body ul,
+  html body .article-section .article-body ol {
+    margin-bottom: 14px !important;
+    padding-left: 16px !important;
+  }
+
+  html body .article-section .article-callout,
+  html body .article-section .warning-callout,
+  html body .article-section .research-box,
+  html body .article-section .article-quote-box {
+    padding: 13px 15px !important;
+    margin: 16px 0 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.56 !important;
+    border-radius: 10px !important;
+    text-align: justify !important;
+    text-justify: inter-word !important;
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+  }
+
+  html body .article-section .article-callout h4,
+  html body .article-section .warning-callout h4,
+  html body .article-section .research-box h4 {
+    font-size: 0.89rem !important;
+    line-height: 1.32 !important;
+    margin-bottom: 6px !important;
+    text-align: left !important;
+  }
+
+  html body .article-section .article-callout p,
+  html body .article-section .warning-callout p,
+  html body .article-section .research-box p,
+  html body .article-section .article-quote-box p {
+    font-size: 0.81rem !important;
+    line-height: 1.56 !important;
+    margin-bottom: 8px !important;
+    text-align: justify !important;
+    text-justify: inter-word !important;
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+  }
+
+  html body .article-section .article-callout p:last-child,
+  html body .article-section .warning-callout p:last-child,
+  html body .article-section .research-box p:last-child,
+  html body .article-section .article-quote-box p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  html body .article-section .article-hero-banner {
+    padding: 14px !important;
+    margin-bottom: 20px !important;
+  }
+
+  html body .article-section .hero-banner-title {
+    font-size: 0.96rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  html body .article-section .hero-stat-card {
+    padding: 11px 13px !important;
+    gap: 10px !important;
+  }
+
+  html body .article-section .hero-stat-content h4 {
+    font-size: 0.86rem !important;
+    margin-bottom: 3px !important;
+  }
+
+  html body .article-section .hero-stat-content p {
+    font-size: 0.78rem !important;
+    line-height: 1.46 !important;
+    text-align: justify !important;
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+  }
+
+  html body .article-section .faq-question-btn {
+    padding: 12px 14px !important;
+    font-size: 0.86rem !important;
+    line-height: 1.38 !important;
+  }
+
+  html body .article-section .faq-answer-inner {
+    padding: 0 14px 13px !important;
+    font-size: 0.81rem !important;
+    line-height: 1.54 !important;
+    text-align: justify !important;
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+  }
+
+  html body .article-section .faq-answer-inner p {
+    font-size: 0.81rem !important;
+    line-height: 1.54 !important;
+    text-align: justify !important;
+  }
+
+  html body .mobile-cta-bar {
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 14px 14px 0 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  html body .article-section .article-title {
+    font-size: 1.14rem !important;
+  }
+
+  html body .article-section .article-body h2 {
+    font-size: 1.00rem !important;
+  }
+
+  html body .article-section .article-body p,
+  html body .article-section .article-body li {
+    font-size: 0.81rem !important;
+    line-height: 1.58 !important;
+  }
+
+  html body .article-section .article-callout,
+  html body .article-section .warning-callout,
+  html body .article-section .research-box,
+  html body .article-section .article-callout p,
+  html body .article-section .warning-callout p,
+  html body .article-section .research-box p {
+    font-size: 0.79rem !important;
+    line-height: 1.54 !important;
+  }
+}
+
 
 
 
