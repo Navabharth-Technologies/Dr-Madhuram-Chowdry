@@ -92,8 +92,8 @@ pages.forEach(page => {
   }
 
   // Check for Old Inconsistent Phone Numbers
-  if (content.includes('6361652352') || content.includes('63616 52352')) {
-    errors.push(page + ': contains obsolete phone number 63616 52352');
+  if (content.includes('6361652352') || content.includes('63616 52352') || content.includes('9108280640') || content.includes('91082 80640')) {
+    errors.push(page + ': contains obsolete phone number');
   }
 
   // Check for Unverified Surgery Count Claims
@@ -107,8 +107,8 @@ pages.forEach(page => {
   }
 
   // Check for consistent Verified Phone Numbers
-  if (!content.includes('91082 80640') && !content.includes('9108280640')) {
-    errors.push(page + ': missing verified primary appointment phone number');
+  if (!content.includes('90089 94827') && !content.includes('9008994827')) {
+    errors.push(page + ': missing verified primary appointment phone number 90089 94827');
   }
 
   // Check for Responsive Viewport Meta
