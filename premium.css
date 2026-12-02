@@ -682,7 +682,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero {
   position: relative;
   background: linear-gradient(180deg, var(--color-bg-soft) 0%, var(--color-white) 100%);
-  padding-top: 48px;
+  padding-top: 76px;
   padding-bottom: 72px;
   overflow: hidden;
 }
@@ -1820,7 +1820,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .hero {
-    padding-top: 12px;
+    padding-top: 20px;
     padding-bottom: 28px;
   }
 
