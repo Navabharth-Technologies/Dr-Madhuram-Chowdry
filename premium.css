@@ -870,16 +870,16 @@ h1, h2, h3, h4, h5, h6 {
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--color-border);
-  max-width: 580px;
+  max-width: 430px;
   width: 100%;
 }
 
 .hero-doctor-img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: center center;
+  object-position: center top;
   display: block;
   background-color: #f1f5f9;
 }
@@ -1853,14 +1853,16 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .hero-image-card {
-    max-width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
     border-radius: var(--radius-md);
   }
 
   .hero-doctor-img {
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 3 / 4;
+    object-position: center top;
   }
 
   .hero-floating-card {
