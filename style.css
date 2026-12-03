@@ -251,17 +251,23 @@ section,
 }
 
 .logo-img {
-  width: 75px;
-  height: 75px;
-  object-fit: contain;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 2px solid rgba(197, 155, 39, 0.8);
   display: block;
   filter: drop-shadow(0 3px 10px rgba(15, 38, 72, 0.2));
 }
 
 .footer-logo-img {
-  width: 62px;
-  height: 62px;
-  object-fit: contain;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 2px solid rgba(197, 155, 39, 0.8);
   display: block;
   filter: drop-shadow(0 3px 10px rgba(15, 38, 72, 0.2));
 }
