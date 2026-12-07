@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaqAccordions();
   initAppointmentForms();
   highlightActiveNav();
+  initMobileCardSliders();
 });
 
 /**
@@ -187,5 +188,150 @@ function highlightActiveNav() {
     } else {
       link.classList.remove('active');
     }
+  });
+}
+
+/**
+ * Mobile Auto-Sliding Carousel for Procedure & Service Cards (2s interval on phones <= 768px)
+ */
+function initMobileCardSliders() {
+  const grids = document.querySelectorAll('.knee-showcase-grid');
+  if (!grids.length) return;
+
+  const mobileQuery = window.matchMedia('(max-width: 768px)');
+  const INTERVAL_MS = 2000;
+
+  grids.forEach(grid => {
+    const cards = Array.from(grid.querySelectorAll(':scope > .service-card'));
+    if (cards.length < 2) return;
+
+    // Create indicator dots cleanly once
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'mobile-carousel-dots';
+    dotsWrap.setAttribute('aria-label', 'Slide indicators');
+
+    const dots = cards.map((_, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = idx === 0 ? 'carousel-dot active' : 'carousel-dot';
+      btn.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+      btn.addEventListener('click', () => {
+        goToSlide(idx);
+        restartAutoPlay();
+      });
+      dotsWrap.appendChild(btn);
+      return btn;
+    });
+
+    grid.insertAdjacentElement('afterend', dotsWrap);
+
+    let activeIndex = 0;
+    let timerId = null;
+    let isInteracting = false;
+    let isInView = true;
+    let scrollDebounce = null;
+
+    function updateDots(index) {
+      activeIndex = index;
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    function goToSlide(index) {
+      if (!mobileQuery.matches) return;
+      const target = cards[index];
+      if (!target) return;
+      const targetLeft = target.offsetLeft - grid.offsetLeft;
+      grid.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      updateDots(index);
+    }
+
+    function stopAutoPlay() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (!mobileQuery.matches || !isInView || isInteracting) return;
+      timerId = setInterval(() => {
+        if (!mobileQuery.matches || !isInView || isInteracting || document.hidden) return;
+        const nextIndex = (activeIndex + 1) % cards.length;
+        goToSlide(nextIndex);
+      }, INTERVAL_MS);
+    }
+
+    function restartAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
+    }
+
+    // Sync dots on manual horizontal swipe
+    grid.addEventListener('scroll', () => {
+      if (!mobileQuery.matches) return;
+      clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(() => {
+        const scrollLeft = grid.scrollLeft;
+        let closestIdx = 0;
+        let minDist = Infinity;
+        cards.forEach((card, idx) => {
+          const dist = Math.abs((card.offsetLeft - grid.offsetLeft) - scrollLeft);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = idx;
+          }
+        });
+        updateDots(closestIdx);
+      }, 80);
+    }, { passive: true });
+
+    // Pause during touch / interaction and resume 2s after release
+    grid.addEventListener('touchstart', () => {
+      isInteracting = true;
+      stopAutoPlay();
+    }, { passive: true });
+
+    grid.addEventListener('touchend', () => {
+      isInteracting = false;
+      startAutoPlay();
+    }, { passive: true });
+
+    grid.addEventListener('pointerdown', () => {
+      isInteracting = true;
+      stopAutoPlay();
+    }, { passive: true });
+
+    grid.addEventListener('pointerup', () => {
+      isInteracting = false;
+      startAutoPlay();
+    }, { passive: true });
+
+    // Only auto-slide while section is visible on screen
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isInView = entry.isIntersecting;
+          if (isInView) {
+            startAutoPlay();
+          } else {
+            stopAutoPlay();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(grid);
+    } else {
+      startAutoPlay();
+    }
+
+    // Re-evaluate on viewport resize
+    mobileQuery.addEventListener('change', () => {
+      if (mobileQuery.matches) {
+        startAutoPlay();
+      } else {
+        stopAutoPlay();
+        grid.scrollLeft = 0;
+      }
+    });
   });
 }

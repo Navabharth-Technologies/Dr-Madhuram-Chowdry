@@ -999,6 +999,10 @@ h1, h2, h3, h4, h5, h6 {
   grid-template-columns: repeat(2, 1fr);
 }
 
+.mobile-carousel-dots {
+  display: none;
+}
+
 .service-card {
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
@@ -2079,7 +2083,59 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .knee-showcase-grid,
-  .knee-showcase-grid.cols-2,
+  .knee-showcase-grid.cols-2 {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 4px 0 10px;
+    scrollbar-width: none;
+  }
+
+  .knee-showcase-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .knee-showcase-grid > .service-card {
+    flex: 0 0 88%;
+    max-width: 88%;
+    scroll-snap-align: start;
+  }
+
+  .knee-showcase-grid > .service-card:hover {
+    transform: none;
+  }
+
+  .mobile-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background-color: var(--color-border);
+    padding: 0;
+    border: none;
+    transition: all 0.25s ease;
+  }
+
+  .carousel-dot.active {
+    width: 22px;
+    background-color: var(--color-gold);
+  }
+
   .why-grid,
   .process-grid,
   .testimonials-grid,
