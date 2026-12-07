@@ -1071,10 +1071,10 @@ function notifyPortal() {
 // REEL MANAGER — single-play cover overlay + footer redirect
 // Each reel starts hidden behind a play cover.
 // Clicking a cover reveals that reel only & pauses all others.
-// Footer area redirects to @madhuramchowdry14 (not original account).
+// Footer area redirects to @drmadhuramchowdry (not original account).
 // ============================================================
 (function initReelManager() {
-  const IG_PROFILE = 'https://www.instagram.com/madhuramchowdry14/';
+  const IG_PROFILE = 'https://www.instagram.com/drmadhuramchowdry/';
 
   // Store { card, cover, savedSrc } for every reel slot
   const reels = [];
@@ -1128,7 +1128,7 @@ function notifyPortal() {
     footerLink.href = IG_PROFILE;
     footerLink.target = '_blank';
     footerLink.rel = 'noopener noreferrer';
-    footerLink.setAttribute('aria-label', 'View @madhuramchowdry14 on Instagram');
+    footerLink.setAttribute('aria-label', 'View @drmadhuramchowdry on Instagram');
 
     card.appendChild(cover);
     card.appendChild(footerLink);
