@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAppointmentForms();
   highlightActiveNav();
   initMobileCardSliders();
+  initPackageLanguageToggle();
 });
 
 /**
@@ -332,6 +333,34 @@ function initMobileCardSliders() {
         stopAutoPlay();
         grid.scrollLeft = 0;
       }
+    });
+  });
+}
+
+/**
+ * Bilingual English / Kannada Toggle for Knee Replacement Packages Section
+ */
+function initPackageLanguageToggle() {
+  const section = document.getElementById('kneePackages');
+  if (!section) return;
+
+  const buttons = section.querySelectorAll('.pkg-lang-btn');
+  const targets = section.querySelectorAll('[data-pkg-i18n]');
+  if (!buttons.length || !targets.length) return;
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-pkg-lang') || 'en';
+      buttons.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
+      });
+
+      targets.forEach(el => {
+        const text = el.getAttribute(`data-${lang}`);
+        if (text) el.textContent = text;
+      });
     });
   });
 }
