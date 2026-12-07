@@ -2880,8 +2880,12 @@ h1, h2, h3, h4, h5, h6 {
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  flex-wrap: wrap;
   margin-bottom: 18px;
+}
+
+.packages-top-bar > :first-child {
+  flex: 1 1 0%;
+  min-width: 0;
 }
 
 .packages-headline {
@@ -3154,5 +3158,22 @@ h1, h2, h3, h4, h5, h6 {
 
   .packages-cta-actions .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .packages-top-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .packages-top-bar > :first-child {
+    flex: none;
+    width: 100%;
+  }
+
+  .pkg-lang-toggle {
+    align-self: flex-end;
   }
 }
